@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATH 6203 — Midterm Practice Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --border: #e2ddd6;
+  --ink: #1a1714;
+  --ink-dim: #7a7268;
+  --ink-faint: #b0aa9f;
+  --accent: #2d5a8e;
+  --accent-light: #e8f0fb;
+  --green: #1a6640;
+  --green-light: #e6f4ec;
+  --red: #8e2d2d;
+  --red-light: #fbe8e8;
+  --amber: #7a5500;
+  --amber-light: #fdf3d9;
+  --serif: 'Crimson Pro', Georgia, serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* Layout */
+.shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Header */
+.exam-header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 20px;
+  margin-bottom: 48px;
+}
+.exam-header .course {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}
+.exam-header h1 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.exam-header .sub {
+  font-style: italic;
+  color: var(--ink-dim);
+  font-size: 16px;
+  margin-top: 4px;
+}
+.exam-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.exam-meta span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.05em;
+}
+.exam-meta strong { color: var(--ink); }
+
+/* Progress bar */
+.progress-bar-wrap {
+  background: var(--border);
+  height: 3px;
+  border-radius: 2px;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.progress-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+/* Section */
+.section {
+  margin-bottom: 56px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+.section-pts {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-left: auto;
+}
+
+/* Question card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.q-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+
+.q-card.answered-correct { border-left: 3px solid var(--green); }
+.q-card.answered-wrong   { border-left: 3px solid var(--red); }
+
+.q-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px 14px;
+}
+.q-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-dim);
+  min-width: 28px;
+  padding-top: 2px;
+}
+.q-type-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.badge-tf        { background: #e8f4fc; color: #1a5a8e; }
+.badge-numerical { background: var(--amber-light); color: var(--amber); }
+.badge-derivation{ background: #f0e8fb; color: #5a1a8e; }
+.badge-conceptual{ background: #e8fbf0; color: var(--green); }
+
+.q-text {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.q-text .formula {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: #f5f3ef;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.q-text em { font-style: italic; color: var(--ink-dim); }
+
+/* T/F options */
+.tf-options {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px 16px 62px;
+}
+.tf-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 7px 22px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tf-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.tf-btn.selected-true  { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.tf-btn.selected-false { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+/* MCQ options */
+.mc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px 16px 62px;
+}
+.mc-btn {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 10px 16px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.mc-btn .opt-letter {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  min-width: 18px;
+  padding-top: 2px;
+}
+.mc-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+.mc-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+.mc-btn.correct-reveal { border-color: var(--green); background: var(--green-light); color: var(--green); }
+.mc-btn.wrong-reveal   { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+/* Open-ended */
+.open-area {
+  padding: 0 20px 16px 62px;
+}
+.open-area textarea {
+  width: 100%;
+  min-height: 90px;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.6;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.open-area textarea:focus { border-color: var(--accent); }
+.open-area .reveal-btn {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 7px 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.open-area .reveal-btn:hover { background: var(--accent); color: #fff; }
+
+/* Answer reveal */
+.answer-reveal {
+  margin: 0 20px 16px 62px;
+  background: #f7f5f0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.65;
+  display: none;
+}
+.answer-reveal.show { display: block; }
+.answer-reveal .ans-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}
+.answer-reveal .ans-correct { color: var(--green); font-weight: 600; }
+.answer-reveal .formula {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: #eceae4;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+/* Inline feedback */
+.q-feedback {
+  padding: 0 20px 14px 62px;
+  font-size: 14px;
+  font-style: italic;
+  display: none;
+}
+.q-feedback.show { display: block; }
+.q-feedback.correct { color: var(--green); }
+.q-feedback.wrong   { color: var(--red); }
+
+/* Hint toggle */
+.hint-toggle {
+  padding: 0 20px 12px 62px;
+}
+.hint-toggle button {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-transform: uppercase;
+}
+.hint-toggle button:hover { color: var(--ink-dim); }
+.hint-box {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--amber);
+  font-style: italic;
+  display: none;
+}
+.hint-box.show { display: block; }
+
+/* Score panel */
+.score-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.score-big {
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--accent);
+}
+.score-big sup { font-size: 20px; color: var(--ink-dim); }
+.score-detail { font-size: 14px; color: var(--ink-dim); line-height: 1.8; }
+.score-detail strong { color: var(--ink); }
+.reset-btn {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 10px 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.reset-btn:hover { background: var(--ink); color: #fff; }
+
+@media (max-width: 600px) {
+  .q-head { padding: 14px 14px 10px; }
+  .tf-options, .mc-options, .open-area, .answer-reveal, .q-feedback, .hint-toggle {
+    padding-left: 14px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="exam-header">
+  <div class="course">MATH 6203 · Stochastic Calculus for Finance</div>
+  <h1>Midterm Practice Exam</h1>
+  <div class="sub">Based on Lectures 4–6 · HW1–3 · Formulary</div>
+  <div class="exam-meta">
+    <span><strong>Sections:</strong> A (T/F) · B (Numerical) · C (Derivation) · D (Conceptual)</span>
+    <span><strong>Topics:</strong> BM · Itô · BS-PDE · Lognormal · Portfolio Theory</span>
+  </div>
+</header>
+
+<div class="progress-label" id="progressLabel">Progress — 0 of 20 answered</div>
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+
+<!-- ══════════════ SECTION A: TRUE / FALSE ══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">Section A</span>
+    <span class="section-title">True / False</span>
+    <span class="section-pts">5 questions · 2 pts each</span>
+  </div>
+
+  <!-- A1 -->
+  <div class="q-card" id="q1">
+    <div class="q-head">
+      <span class="q-num">A-1</span>
+      <span class="q-type-badge badge-tf">T / F</span>
+      <div class="q-text">The delta of a European call option on a non-dividend-paying stock is always strictly between 0 and 1.</div>
+    </div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="answerTF('q1', true, true)">TRUE</button>
+      <button class="tf-btn" onclick="answerTF('q1', false, true)">FALSE</button>
+    </div>
+    <div class="q-feedback" id="q1-fb"></div>
+    <div class="answer-reveal" id="q1-ans">
+      <div class="ans-label">Answer</div>
+      <span class="ans-correct">TRUE.</span> By Black-Scholes, <span class="formula">δ_call = N(d₁)</span>, and since <span class="formula">N(d₁) ∈ (0,1)</span> for all finite <span class="formula">d₁</span>, the call delta is strictly between 0 and 1.
+    </div>
+  </div>
+
+  <!-- A2 -->
+  <div class="q-card" id="q2">
+    <div class="q-head">
+      <span class="q-num">A-2</span>
+      <span class="q-type-badge badge-tf">T / F</span>
+      <div class="q-text">A short position in a European call gives the holder the right — but not the obligation — to sell the underlying at the strike price.</div>
+    </div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="answerTF('q2', false, false)">TRUE</button>
+      <button class="tf-btn" onclick="answerTF('q2', true, false)">FALSE</button>
+    </div>
+    <div class="q-feedback" id="q2-fb"></div>
+    <div class="answer-reveal" id="q2-ans">
+      <div class="ans-label">Answer</div>
+      <span class="ans-correct">FALSE.</span> The <em>short</em> call writer has the <em>obligation</em> to sell if the long exercises. It is the <em>long</em> call holder who has the right (not obligation) to buy.
+    </div>
+  </div>
+
+  <!-- A3 -->
+  <div class="q-card" id="q3">
+    <div class="q-head">
+      <span class="q-num">A-3</span>
+      <span class="q-type-badge badge-tf">T / F</span>
+      <div class="q-text">For a standard Brownian motion W, the process <span class="formula">X_t = ½W_{4t}</span> is also a standard Brownian motion.</div>
+    </div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="answerTF('q3', true, true)">TRUE</button>
+      <button class="tf-btn" onclick="answerTF('q3', false, true)">FALSE</button>
+    </div>
+    <div class="q-feedback" id="q3-fb"></div>
+    <div class="answer-reveal" id="q3-ans">
+      <div class="ans-label">Answer</div>
+      <span class="ans-correct">TRUE.</span> Check: <span class="formula">Var(½W_{4t}) = ¼ × 4t = t</span>. So <span class="formula">X_t ~ N(0,√t)</span>, increments are independent and normal. All BM axioms hold. ✓
+    </div>
+  </div>
+
+  <!-- A4 -->
+  <div class="q-card" id="q4">
+    <div class="q-head">
+      <span class="q-num">A-4</span>
+      <span class="q-type-badge badge-tf">T / F</span>
+      <div class="q-text">On a delta-hedged option position, a large sudden move in the underlying asset price always produces a loss if you are short gamma.</div>
+    </div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="answerTF('q4', true, true)">TRUE</button>
+      <button class="tf-btn" onclick="answerTF('q4', false, true)">FALSE</button>
+    </div>
+    <div class="q-feedback" id="q4-fb"></div>
+    <div class="answer-reveal" id="q4-ans">
+      <div class="ans-label">Answer</div>
+      <span class="ans-correct">TRUE.</span> The P&amp;L proxy is <span class="formula">≈ ½Γ(ΔS)²</span>. With <span class="formula">Γ &lt; 0</span> (short gamma), <span class="formula">(ΔS)²</span> is always positive, so the gamma term always contributes a loss on any move.
+    </div>
+  </div>
+
+  <!-- A5 -->
+  <div class="q-card" id="q5">
+    <div class="q-head">
+      <span class="q-num">A-5</span>
+      <span class="q-type-badge badge-tf">T / F</span>
+      <div class="q-text">Put-call parity implies that a European call and a European put on the same underlying, with the same strike and maturity, must have the same gamma.</div>
+    </div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="answerTF('q5', true, true)">TRUE</button>
+      <button class="tf-btn" onclick="answerTF('q5', false, true)">FALSE</button>
+    </div>
+    <div class="q-feedback" id="q5-fb"></div>
+    <div class="answer-reveal" id="q5-ans">
+      <div class="ans-label">Answer</div>
+      <span class="ans-correct">TRUE.</span> Put-call parity: <span class="formula">c - p = φ</span>. The forward <span class="formula">φ</span> is linear in <span class="formula">S</span>, so <span class="formula">∂²φ/∂S² = 0</span>. Differentiating twice: <span class="formula">Γ_call = Γ_put</span>.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SECTION B: NUMERICAL ══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">Section B</span>
+    <span class="section-title">Numerical / Computation</span>
+    <span class="section-pts">7 questions · 5 pts each</span>
+  </div>
+
+  <!-- B1 -->
+  <div class="q-card" id="q6">
+    <div class="q-head">
+      <span class="q-num">B-1</span>
+      <span class="q-type-badge badge-numerical">Numerical</span>
+      <div class="q-text">
+        A stock trades at $40. Volatility is 30%, risk-free rate is 8% (continuous). Consider a 3-month European call struck at $41.<br><br>
+        <em>(a) Compute d₁, d₂. &nbsp; (b) Price the call. &nbsp; (c) Price the put via put-call parity.</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q6-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q6-hint">Use Black-Scholes: <span class="formula">d₁ = [ln(S/K) + (r̂ + ½σ²)T] / σ√T</span>. Then <span class="formula">c₀ = S·N(d₁) - K·e^{-rT}·N(d₂)</span>.</div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your working here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q6-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q6-ans">
+      <div class="ans-label">Solution</div>
+      T = 0.25, S = 40, K = 41, r = 0.08, σ = 0.30<br>
+      <span class="formula">d₁ = [ln(40/41) + (0.08 + 0.045)×0.25] / (0.30×0.5) = [−0.0247 + 0.03125] / 0.15 ≈ 0.0434</span><br>
+      <span class="formula">d₂ = d₁ − 0.15 ≈ −0.1066</span><br>
+      <span class="formula">N(d₁) ≈ 0.517, N(d₂) ≈ 0.458</span><br>
+      <span class="ans-correct">(b) c₀ = 40×0.517 − 41×e^{−0.02}×0.458 ≈ 20.68 − 18.35 ≈ $2.34</span><br>
+      <span class="formula">φ = 40 − 41·e^{−0.02} ≈ 40 − 40.19 ≈ −0.19</span><br>
+      <span class="ans-correct">(c) p₀ = c₀ − φ ≈ 2.34 + 0.19 ≈ $2.53</span>
+    </div>
+  </div>
+
+  <!-- B2 -->
+  <div class="q-card" id="q7">
+    <div class="q-head">
+      <span class="q-num">B-2</span>
+      <span class="q-type-badge badge-numerical">Numerical</span>
+      <div class="q-text">
+        A stock is currently $50. Over each of the next two 3-month periods it goes up 10% or down 10%. Risk-free rate is 12% p.a.<br><br>
+        <em>Price a 6-month European put with strike $52. Show the full binomial tree.</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q7-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q7-hint">Find the risk-neutral probability: <span class="formula">q = (e^{rΔt} − d) / (u − d)</span>. Work backwards from terminal payoffs.</div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your working here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q7-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q7-ans">
+      <div class="ans-label">Solution</div>
+      <span class="formula">u=1.1, d=0.9, e^{rΔt}=e^{0.03}≈1.0305</span><br>
+      <span class="formula">q = (1.0305−0.9)/(1.1−0.9) = 0.6525</span><br>
+      Terminal nodes: uu=60.50 → p=0, ud=49.50 → p=2.50, dd=40.50 → p=11.50<br>
+      <span class="formula">p_u = e^{−0.03}[0.6525×0 + 0.3475×2.50] ≈ 0.843</span><br>
+      <span class="formula">p_d = e^{−0.03}[0.6525×2.50 + 0.3475×11.50] ≈ 5.47</span><br>
+      <span class="ans-correct">p₀ = e^{−0.03}[0.6525×0.843 + 0.3475×5.47] ≈ $2.38</span>
+    </div>
+  </div>
+
+  <!-- B3 -->
+  <div class="q-card" id="q8">
+    <div class="q-head">
+      <span class="q-num">B-3</span>
+      <span class="q-type-badge badge-numerical">Numerical</span>
+      <div class="q-text">
+        You are <strong>short 1,000 at-the-money calls</strong> on a $100 stock. The call has delta 0.52 and gamma 0.018.<br><br>
+        <em>(a) What trade delta-hedges your position? &nbsp; (b) Estimate P&amp;L if the stock drops to $90 (delta-hedged).</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q8-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q8-hint">Position delta = −1000 × 0.52. Hedge with shares. Then use: <span class="formula">P&L ≈ ½ × Γ_position × (ΔS)²</span></div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your working here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q8-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q8-ans">
+      <div class="ans-label">Solution</div>
+      <span class="formula">Position Δ = −1000 × 0.52 = −520</span>. Buy 520 shares to delta-hedge.<br>
+      <span class="formula">Position Γ = −1000 × 0.018 = −18</span> (short gamma)<br>
+      <span class="formula">ΔS = 90 − 100 = −10</span><br>
+      <span class="ans-correct">P&L ≈ ½ × (−18) × (−10)² = ½ × (−18) × 100 = −$900</span><br>
+      Short gamma: large moves always hurt, regardless of direction.
+    </div>
+  </div>
+
+  <!-- B4 -->
+  <div class="q-card" id="q9">
+    <div class="q-head">
+      <span class="q-num">B-4</span>
+      <span class="q-type-badge badge-numerical">Numerical</span>
+      <div class="q-text">
+        AAPL annual return: 35%, σ = 28%. GLD annual return: −2%, σ = 12%. Risk-free rate: 1%. Correlation ρ = −0.10.<br><br>
+        <em>(a) Sharpe ratio of each asset. &nbsp; (b) Minimum-variance weights. &nbsp; (c) Portfolio σ — confirm it is less than a weighted average.</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q9-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q9-hint"><span class="formula">w_A = (σ_B² − ρσ_Aσ_B) / (σ_A² + σ_B² − 2ρσ_Aσ_B)</span></div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your working here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q9-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q9-ans">
+      <div class="ans-label">Solution</div>
+      <span class="ans-correct">(a)</span> Sharpe_AAPL = (0.35−0.01)/0.28 = <strong>1.21</strong>; Sharpe_GLD = (−0.02−0.01)/0.12 = <strong>−0.25</strong><br>
+      <span class="ans-correct">(b)</span> <span class="formula">w_AAPL = (0.0144 − (−0.1)(0.28)(0.12)) / (0.0784+0.0144−2×(−0.1)×0.28×0.12)</span><br>
+      = (0.0144 + 0.00336) / (0.0928 + 0.00672) = 0.01776 / 0.09952 ≈ <strong>17.8%</strong>; w_GLD ≈ 82.2%<br>
+      <span class="ans-correct">(c)</span> <span class="formula">σ_P = √(0.178²×0.0784 + 0.822²×0.0144 + 2×0.178×0.822×(−0.1)×0.28×0.12) ≈ 10.5%</span><br>
+      Weighted avg σ = 0.178×28% + 0.822×12% ≈ 14.8%. ✓ <em>σ_P &lt; weighted avg.</em>
+    </div>
+  </div>
+
+  <!-- B5 -->
+  <div class="q-card" id="q10">
+    <div class="q-head">
+      <span class="q-num">B-5</span>
+      <span class="q-type-badge badge-numerical">Numerical</span>
+      <div class="q-text">
+        A generalized Brownian motion has drift <em>a = 0.1</em>/month and volatility <em>b = 0.4</em>/month. Start at 2.5.<br><br>
+        <em>(a) Give the distribution of the cash position after 6 months. &nbsp; (b) Probability it is negative at 6 months.</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q10-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q10-hint"><span class="formula">X_t = X_0 + at + bW_t ~ N(X_0+at, b√t)</span>. For P(X_t &lt; 0), standardize.</div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your working here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q10-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q10-ans">
+      <div class="ans-label">Solution</div>
+      <span class="ans-correct">(a)</span> At t = 6: mean = 2.5 + 0.1×6 = <strong>3.1</strong>; std = 0.4×√6 ≈ <strong>0.98</strong><br>
+      <span class="formula">X_6 ~ N(3.1, 0.98)</span><br>
+      <span class="ans-correct">(b)</span> <span class="formula">P(X_6 &lt; 0) = P(Z &lt; (0−3.1)/0.98) = P(Z &lt; −3.16) = 1−N(3.16) ≈ 0.08%</span>
+    </div>
+  </div>
+
+  <!-- B6 -->
+  <div class="q-card" id="q11">
+    <div class="q-head">
+      <span class="q-num">B-6</span>
+      <span class="q-type-badge badge-numerical">Numerical</span>
+      <div class="q-text">
+        A 5-year product pays <span class="formula">min(1.2 × R, 1.5)</span> × $1,000,000, where R = SPX_final / SPX_initial. SPX spot = 1900, 5-yr call at K=1900 costs $249, at K=2375 costs $61.54. Risk-free rate = 0.<br><br>
+        <em>Decompose and price the product. What is its arbitrage value?</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q11-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q11-hint"><span class="formula">min(aR, b) = a×forward − a×call at strike b/a</span>. Here a=1.2, b=1.5, so K* = 1.5/1.2 × 1900 = 2375.</div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your working here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q11-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q11-ans">
+      <div class="ans-label">Solution</div>
+      Payoff per unit: <span class="formula">min(1.2 × SPX_T/1900, 1.5)</span><br>
+      = <span class="formula">1.2/1900 × SPX_T − 1.2/1900 × max(SPX_T − 2375, 0) + [remaining terms from cap]</span><br>
+      Cleanly: <span class="formula">= 1.2×forward(on index) − 1.2×call(K=2375)</span> per unit of notional/1900<br>
+      Value per $1 notional: <span class="formula">1.2×(1900/1900) − 1.2×(61.54/1900) = 1.2 − 0.03889 = 1.1611</span> → wait, in $:<br>
+      <span class="ans-correct">≈ 1.2 × $1,000,000 × (1 − 61.54/249) × ... </span><br>
+      Full answer: Forward component = <span class="formula">1.2×$1M×(1900/1900) = $1.2M</span>; less call cap = <span class="formula">1.2×$1M×(61.54/1900) ≈ $38,866</span>.<br>
+      <strong>Product value ≈ $1,161,134.</strong> (r=0 so no discounting needed.)
+    </div>
+  </div>
+
+  <!-- B7 -->
+  <div class="q-card" id="q12">
+    <div class="q-head">
+      <span class="q-num">B-7</span>
+      <span class="q-type-badge badge-numerical">Numerical</span>
+      <div class="q-text">
+        Use the ATM proxy formula to estimate the value of a <strong>1-week at-the-money call</strong> on the S&amp;P 500. S = 4000, σ = 15%.<br><br>
+        <em>Then state what the corresponding put is worth and explain why.</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q12-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q12-hint"><span class="formula">c₀ ≈ 0.4 × S₀ × σ√T</span>, T = 1/52. For the put: use put-call parity with r ≈ 0 and ATM-forward ⇒ c ≈ p.</div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your working here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q12-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q12-ans">
+      <div class="ans-label">Solution</div>
+      <span class="formula">T = 1/52 ≈ 0.01923</span><br>
+      <span class="formula">c₀ ≈ 0.4 × 4000 × 0.15 × √(1/52) = 0.4 × 4000 × 0.15 × 0.1387</span><br>
+      <span class="ans-correct">c₀ ≈ $33.29</span><br>
+      For the put: at ATM-forward with r ≈ 0, <span class="formula">φ ≈ 0</span>, so <span class="formula">p₀ = c₀ − φ ≈ c₀ ≈ $33.29</span>. Call and put have the same value when struck at the forward price.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SECTION C: DERIVATION ══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">Section C</span>
+    <span class="section-title">Derivation / Proof</span>
+    <span class="section-pts">4 questions · 8 pts each</span>
+  </div>
+
+  <!-- C1 -->
+  <div class="q-card" id="q13">
+    <div class="q-head">
+      <span class="q-num">C-1</span>
+      <span class="q-type-badge badge-derivation">Derivation</span>
+      <div class="q-text">
+        Let <span class="formula">X_t = ρW_t + √(1−ρ²) W̃_t</span> where W and W̃ are independent standard Brownian motions and ρ ∈ (−1,1).<br><br>
+        <em>Show that X_t ~ N(0, √t). Is (X_t) a standard Brownian motion? Justify fully.</em>
+      </div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your proof here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q13-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q13-ans">
+      <div class="ans-label">Solution Outline</div>
+      <strong>Distribution:</strong> X_t is a linear combination of independent normals.<br>
+      <span class="formula">E[X_t] = ρ·0 + √(1−ρ²)·0 = 0</span><br>
+      <span class="formula">Var(X_t) = ρ²·Var(W_t) + (1−ρ²)·Var(W̃_t) = ρ²t + (1−ρ²)t = t</span><br>
+      ∴ <span class="ans-correct">X_t ~ N(0, √t) ✓</span><br><br>
+      <strong>Is it a BM?</strong> Check all 3 axioms: (i) X_0 = 0 ✓ (ii) Increments <span class="formula">X_t − X_s ~ N(0, √(t−s))</span> ✓ (iii) Independent increments: since W and W̃ each have independent increments and are independent of each other, so does X ✓. <span class="ans-correct">Yes, (X_t) is a standard BM.</span>
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="q-card" id="q14">
+    <div class="q-head">
+      <span class="q-num">C-2</span>
+      <span class="q-type-badge badge-derivation">Derivation</span>
+      <div class="q-text">
+        Let <span class="formula">X_t</span> be a geometric Brownian motion with parameters (μ, σ). Using the Itô–Doeblin theorem, find the SDE for <span class="formula">Y_t = √X_t</span>.<br><br>
+        <em>Identify the drift and diffusion coefficients of Y explicitly.</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q14-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q14-hint">Set <span class="formula">f(x) = √x</span>. Compute <span class="formula">f'=½x^{−½}, f''=−¼x^{−3/2}</span>. Apply Itô: <span class="formula">dY = (∂f/∂t + a·f' + ½b²·f'')dt + b·f'·dW</span> where <span class="formula">dX = μX dt + σX dW</span>.</div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your derivation here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q14-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q14-ans">
+      <div class="ans-label">Solution</div>
+      <span class="formula">dX_t = μX_t dt + σX_t dW_t</span> so a = μX, b = σX, f(x) = x^{½}<br>
+      <span class="formula">f' = ½x^{−½}, f'' = −¼x^{−3/2}</span><br>
+      Itô: <span class="formula">dY_t = [μX_t·½X_t^{−½} + ½σ²X_t²·(−¼X_t^{−3/2})]dt + σX_t·½X_t^{−½}dW_t</span><br>
+      = <span class="formula">[½μY_t − ⅛σ²Y_t]dt + ½σY_t dW_t</span><br>
+      <span class="ans-correct">dY_t = (½μ − ⅛σ²)Y_t dt + ½σY_t dW_t</span><br>
+      Y is itself a GBM with drift <span class="formula">½μ − ⅛σ²</span> and volatility <span class="formula">½σ</span>.
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="q-card" id="q15">
+    <div class="q-head">
+      <span class="q-num">C-3</span>
+      <span class="q-type-badge badge-derivation">Derivation</span>
+      <div class="q-text">
+        Use the Black-Scholes PDE <span class="formula">r̂f = Θ + r̂SΔ + ½σ²S²Γ</span> to find the exact relationship between Θ and Γ on a <strong>delta-hedged</strong> option position.<br><br>
+        <em>Under what condition is the approximation Θ ≈ −½ΓS²σ² exact?</em>
+      </div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your derivation here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q15-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q15-ans">
+      <div class="ans-label">Solution</div>
+      On a delta-hedged portfolio, the rS·Δ term is offset. The PDE rearranges to:<br>
+      <span class="formula">Θ = r̂f − r̂SΔ − ½σ²S²Γ</span><br>
+      The dollar interest earned on the hedged portfolio value (f − SΔ) is <span class="formula">r̂(f − SΔ)</span>.<br>
+      Substituting: <span class="ans-correct">Θ = r̂(f − SΔ) − ½σ²S²Γ</span><br>
+      The proxy <span class="formula">Θ ≈ −½σ²S²Γ</span> is <strong>exact only when r = 0</strong> (zero interest rates), since the carry term <span class="formula">r̂(f−SΔ) = 0</span>.
+    </div>
+  </div>
+
+  <!-- C4 -->
+  <div class="q-card" id="q16">
+    <div class="q-head">
+      <span class="q-num">C-4</span>
+      <span class="q-type-badge badge-derivation">Derivation</span>
+      <div class="q-text">
+        Let X be a normal random variable with mean 0 and standard deviation s.<br><br>
+        <em>Prove that <span class="formula">E[max(0, X)] = s / √(2π)</span>.</em>
+      </div>
+    </div>
+    <div class="hint-toggle"><button onclick="toggleHint('q16-hint')">▸ Show hint</button>
+      <div class="hint-box" id="q16-hint">Write the expectation as <span class="formula">∫₀^∞ x · (1/s√2π) e^{−x²/2s²} dx</span>. Substitute <span class="formula">u = x²/2s²</span>.</div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your proof here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q16-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q16-ans">
+      <div class="ans-label">Solution</div>
+      <span class="formula">E[max(0,X)] = ∫₀^∞ x · (1/s√2π) e^{−x²/2s²} dx</span><br>
+      Let <span class="formula">u = x²/2s²</span>, then <span class="formula">du = x/s² dx</span>, so <span class="formula">x dx = s² du</span><br>
+      = <span class="formula">(1/s√2π) ∫₀^∞ s² e^{−u} du = s²/(s√2π) · [−e^{−u}]₀^∞</span><br>
+      = <span class="formula">s/√2π · (0 − (−1))</span><br>
+      <span class="ans-correct">= s / √(2π) ✓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SECTION D: CONCEPTUAL ══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">Section D</span>
+    <span class="section-title">Short Conceptual</span>
+    <span class="section-pts">4 questions · 5 pts each</span>
+  </div>
+
+  <!-- D1 -->
+  <div class="q-card" id="q17">
+    <div class="q-head">
+      <span class="q-num">D-1</span>
+      <span class="q-type-badge badge-conceptual">Conceptual</span>
+      <div class="q-text">
+        The VIX is often called the market's "fear gauge." Based on the relationship between daily S&amp;P 500 returns and daily VIX changes, explain <em>why</em> this nickname is apt — and identify any limitations of this characterization.
+      </div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your answer here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q17-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q17-ans">
+      <div class="ans-label">Model Answer</div>
+      The correlation between daily S&P returns (X) and VIX changes (Y) is strongly <strong>negative</strong> (empirically around −0.7 to −0.8). The linear regression slope is negative and significant: when the market falls, implied volatility spikes. This captures investor fear — options become expensive as participants rush to hedge downside. <strong>Limitation:</strong> VIX can also rise on upside surprises, and it measures <em>implied</em> (not realized) volatility — it reflects option market pricing, not necessarily actual future volatility. It is a forward-looking sentiment indicator, not a direct measure of fear.
+    </div>
+  </div>
+
+  <!-- D2 -->
+  <div class="q-card" id="q18">
+    <div class="q-head">
+      <span class="q-num">D-2</span>
+      <span class="q-type-badge badge-conceptual">Conceptual</span>
+      <div class="q-text">
+        A generalized Brownian motion <span class="formula">S_t = S_0 + μt + σW_t</span> can go negative. A geometric Brownian motion <span class="formula">S_t = S_0 exp{(μ−½σ²)t + σW_t}</span> cannot. Why does this matter for stock price modeling, and what is the key tradeoff?
+      </div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your answer here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q18-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q18-ans">
+      <div class="ans-label">Model Answer</div>
+      Stock prices have <strong>limited liability</strong> — they cannot go below zero. GBM respects this since <span class="formula">e^x &gt; 0</span> always. The generalized BM has constant absolute volatility, meaning a $1 move is equally likely whether the stock is at $5 or $500 — economically unrealistic. GBM has constant <em>percentage</em> volatility, which matches empirical behavior better. The tradeoff: GBM produces a lognormal distribution, making the math tractable (Black-Scholes), but the lognormal assumption fails in practice — real returns show fat tails and skewness.
+    </div>
+  </div>
+
+  <!-- D3 -->
+  <div class="q-card" id="q19">
+    <div class="q-head">
+      <span class="q-num">D-3</span>
+      <span class="q-type-badge badge-conceptual">Conceptual</span>
+      <div class="q-text">
+        Explain intuitively why a long gamma (Γ &gt; 0) position benefits from volatility, while a short gamma position suffers. Connect this to the theta–gamma tradeoff in a delta-hedged book.
+      </div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your answer here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q19-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q19-ans">
+      <div class="ans-label">Model Answer</div>
+      The P&L proxy on a delta-hedged position is <span class="formula">½Γ·(ΔS)²</span>. Since <span class="formula">(ΔS)² ≥ 0</span> always, the sign of Γ determines whether moves help or hurt. <strong>Long Γ:</strong> every market move generates positive P&L — the delta continuously "self-adjusts" to lock in gains. <strong>Short Γ:</strong> every move costs money. But this isn't free — the BS PDE shows <span class="formula">Θ ≈ −½ΓS²σ²</span>. Long gamma buyers <em>pay</em> time decay (negative Θ). Short gamma sellers <em>collect</em> time decay (positive Θ). The tradeoff: you bet on whether realized volatility will exceed implied volatility.
+    </div>
+  </div>
+
+  <!-- D4 -->
+  <div class="q-card" id="q20">
+    <div class="q-head">
+      <span class="q-num">D-4</span>
+      <span class="q-type-badge badge-conceptual">Conceptual</span>
+      <div class="q-text">
+        A bank issues a capital-guaranteed equity-linked note at par. Explain the <em>replication argument</em> the bank uses to price and hedge this product, and why the bank can still earn a profit.
+      </div>
+    </div>
+    <div class="open-area">
+      <textarea placeholder="Write your answer here…"></textarea>
+      <button class="reveal-btn" onclick="revealAnswer('q20-ans')">Reveal Answer</button>
+    </div>
+    <div class="answer-reveal" id="q20-ans">
+      <div class="ans-label">Model Answer</div>
+      The bank decomposes the redemption into: (1) a <strong>zero-coupon bond</strong> guaranteeing 100% principal return, plus (2) a <strong>vanilla call option</strong> providing equity upside. The bank prices each component at market: the ZCB costs <span class="formula">e^{−rT}</span> per dollar of face; the remaining budget buys call options. If the bank can purchase this replicating portfolio for <em>less</em> than par (i.e., ZCB + option cost &lt; 1), it earns a profit equal to the difference. The profit comes from the participation rate not being 100% — the bank offers, say, 50% participation because that's all the option budget allows. Any surplus is the bank's margin.
+    </div>
+  </div>
+
+</section>
+
+<!-- Score panel -->
+<div class="score-panel">
+  <div>
+    <div class="score-big" id="scoreDisplay">—<sup>/20</sup></div>
+  </div>
+  <div class="score-detail" id="scoreDetail">
+    Answer questions to see your score.
+  </div>
+  <button class="reset-btn" onclick="resetAll()">↺ Reset Exam</button>
+</div>
+
+</div><!-- /shell -->
+
+<script>
+let answered = {};
+let scores = {};
+const total = 20;
+
+function updateProgress() {
+  const count = Object.keys(answered).length;
+  const pct = (count / total) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Progress — ${count} of ${total} answered`;
+  updateScore();
+}
+
+function updateScore() {
+  const tfNumerical = Object.values(scores).filter(s => s === 1).length;
+  const total_scored = Object.keys(scores).length;
+  if (total_scored === 0) return;
+  document.getElementById('scoreDisplay').innerHTML = `${tfNumerical}<sup>/${total_scored}</sup>`;
+  document.getElementById('scoreDetail').innerHTML = `
+    <strong>${tfNumerical}</strong> correct out of ${total_scored} auto-graded (T/F)<br>
+    Open questions: self-evaluate using revealed answers<br>
+    Sections B–D: compare your working to model solutions
+  `;
+}
+
+function answerTF(qid, userAnswer, correctAnswer) {
+  if (answered[qid]) return;
+  answered[qid] = true;
+  const card = document.getElementById(qid);
+  const fb = document.getElementById(qid + '-fb');
+  const ans = document.getElementById(qid + '-ans');
+  const btns = card.querySelectorAll('.tf-btn');
+
+  if (userAnswer === correctAnswer) {
+    card.classList.add('answered-correct');
+    fb.textContent = '✓ Correct!';
+    fb.className = 'q-feedback show correct';
+    scores[qid] = 1;
+    btns.forEach((b, i) => { if ((i === 0) === userAnswer) b.classList.add('selected-true'); });
+  } else {
+    card.classList.add('answered-wrong');
+    fb.textContent = '✗ Incorrect — see explanation below.';
+    fb.className = 'q-feedback show wrong';
+    scores[qid] = 0;
+    btns.forEach((b, i) => { if ((i === 0) === userAnswer) b.classList.add('selected-false'); });
+  }
+  ans.classList.add('show');
+  btns.forEach(b => b.disabled = true);
+  updateProgress();
+}
+
+function revealAnswer(ansId) {
+  const el = document.getElementById(ansId);
+  if (el) {
+    el.classList.add('show');
+    const qid = ansId.replace('-ans', '');
+    if (!answered[qid]) {
+      answered[qid] = true;
+      updateProgress();
+    }
+  }
+}
+
+function toggleHint(hintId) {
+  const el = document.getElementById(hintId);
+  if (el) el.classList.toggle('show');
+}
+
+function resetAll() {
+  answered = {};
+  scores = {};
+  document.querySelectorAll('.q-card').forEach(c => {
+    c.classList.remove('answered-correct', 'answered-wrong');
+  });
+  document.querySelectorAll('.tf-btn').forEach(b => {
+    b.classList.remove('selected-true','selected-false');
+    b.disabled = false;
+  });
+  document.querySelectorAll('.answer-reveal').forEach(a => a.classList.remove('show'));
+  document.querySelectorAll('.q-feedback').forEach(f => { f.textContent=''; f.className='q-feedback'; });
+  document.querySelectorAll('.hint-box').forEach(h => h.classList.remove('show'));
+  document.querySelectorAll('textarea').forEach(t => t.value = '');
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressLabel').textContent = 'Progress — 0 of 20 answered';
+  document.getElementById('scoreDisplay').innerHTML = '—<sup>/20</sup>';
+  document.getElementById('scoreDetail').textContent = 'Answer questions to see your score.';
+}
+</script>
+</body>
+</html>
